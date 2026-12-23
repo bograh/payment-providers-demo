@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout playground</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Demo · test mode</p>
+      <h1>Checkout playground</h1>
+      <p class="lede">Enter an email, pick a provider, and see how its checkout feels end to end.</p>
+    </header>
+
+    <section id="result" hidden></section>
+
+    <form id="details" class="card" novalidate>
+      <label>
+        <span>Email</span>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+      </label>
+      <label class="amount">
+        <span>Amount</span>
+        <input id="amount" type="number" min="0.5" step="0.01" value="1.00" required />
+      </label>
+      <button type="submit">Continue</button>
+    </form>
+
+    <section id="choose" hidden>
+      <div class="choose-head">
+        <h2>Pay <span id="summary"></span></h2>
+        <button type="button" class="link" id="edit">Change</button>
+      </div>
+      <ul id="providers"></ul>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <footer>Secret keys stay on the server · use test keys only</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

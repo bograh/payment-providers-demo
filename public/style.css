@@ -1,0 +1,87 @@
+:root {
+  --bg: #f4f2ee;
+  --card: #ffffff;
+  --ink: #1b1a17;
+  --muted: #6d6a63;
+  --line: #e2ded6;
+  --accent: #1f4d3a;
+  --ok: #1f7a4d;
+  --warn: #9a6b00;
+  --bad: #b3261e;
+  --radius: 14px;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141412;
+    --card: #1e1d1a;
+    --ink: #ecebe6;
+    --muted: #9b978d;
+    --line: #33312c;
+    --accent: #7fc4a2;
+    --ok: #6fcf97;
+    --warn: #e0b04a;
+    --bad: #f2867c;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); min-height: 100vh; }
+main { max-width: 520px; margin: 0 auto; padding: 56px 16px 32px; }
+
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -.02em; }
+.lede { color: var(--muted); margin: 0 0 28px; line-height: 1.5; }
+h2 { font-size: 18px; margin: 0; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+form { display: grid; grid-template-columns: 1fr 120px; gap: 12px; }
+form button { grid-column: 1 / -1; }
+label span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+input {
+  width: 100%; font: inherit; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { font: inherit; cursor: pointer; }
+form button {
+  padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: var(--card); font-weight: 600;
+}
+.link { background: none; border: 0; color: var(--accent); padding: 0; text-decoration: underline; }
+
+.choose-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+#providers { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.provider {
+  width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; transition: border-color .15s, transform .15s;
+}
+.provider:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.provider:disabled { opacity: .55; cursor: not-allowed; }
+.badge {
+  width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex: none;
+  font-weight: 700; font-size: 16px; color: #fff; background: #555;
+  object-fit: contain; overflow: hidden;
+}
+/* Transparent marks sit on a white tile so they read in both themes. */
+img.badge[src$="flutterwave.png"], img.badge[src$="moolre.png"] { background: #fff; padding: 5px; box-shadow: inset 0 0 0 1px var(--line); }
+.provider .name { font-weight: 600; }
+.provider .blurb { color: var(--muted); font-size: 13px; }
+.provider .tag { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.provider.loading .tag::after { content: ' …'; }
+
+.error { color: var(--bad); min-height: 1.2em; font-size: 14px; }
+
+#result { margin-bottom: 20px; }
+#result .status { font-weight: 700; font-size: 20px; margin: 0 0 6px; }
+#result .success { color: var(--ok); }
+#result .pending { color: var(--warn); }
+#result .failed, #result .cancelled, #result .error-state { color: var(--bad); }
+#result dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin: 12px 0; }
+#result dt { color: var(--muted); }
+#result dd { margin: 0; word-break: break-all; }
+#result details { font-size: 13px; }
+#result pre { overflow: auto; max-height: 280px; background: var(--bg); padding: 10px; border-radius: 8px; }
+
+footer { margin-top: 40px; font-size: 12px; color: var(--muted); text-align: center; }
